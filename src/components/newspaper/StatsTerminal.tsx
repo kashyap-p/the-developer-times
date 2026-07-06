@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { portfolio, skills } from "@/lib/portfolio-data";
 import { fadeUp, staggerContainer, viewportOnce } from "./motion";
 
@@ -24,6 +24,9 @@ const gitLog = [
 
 export function StatsTerminal() {
   const [typed, setTyped] = useState("");
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { once: true, margin: "-100px" });
+
   const lines = [
     `~ /kashyap-p — zsh`,
     `$ whoami`,
@@ -37,7 +40,9 @@ export function StatsTerminal() {
   ];
   const fullText = lines.join("\n");
 
+  // Typewriter effect — runs only once when the section enters view.
   useEffect(() => {
+    if (!inView) return;
     let i = 0;
     const id = setInterval(() => {
       i += 3;
@@ -45,10 +50,10 @@ export function StatsTerminal() {
       if (i >= fullText.length) clearInterval(id);
     }, 18);
     return () => clearInterval(id);
-  }, [fullText]);
+  }, [fullText, inView]);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
+    <section ref={sectionRef} className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
       <motion.div
         variants={staggerContainer}
         initial="hidden"

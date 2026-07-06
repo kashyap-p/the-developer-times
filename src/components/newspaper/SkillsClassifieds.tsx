@@ -84,15 +84,19 @@ function ClassifiedCard({
           viewport={viewportOnce}
           className="space-y-1.5"
         >
-          {items.map((item) => (
+          {items.map((item, i) => (
             <motion.li
               key={item}
               variants={fadeUp}
-              className="flex items-center gap-2 font-serif-body text-sm text-foreground/85"
+              whileHover={{ x: 4 }}
+              className="group/item relative flex items-center gap-2 font-serif-body text-sm text-foreground/85 cursor-default"
             >
               <span className="text-news-red font-condensed text-xs">§</span>
-              <span className="flex-1">{item}</span>
-              <span className="font-condensed text-[0.6rem] tracking-[0.15em] uppercase text-muted-foreground">
+              <span className="flex-1 relative">
+                {item}
+                <span className="absolute -bottom-0.5 left-0 h-[2px] w-0 bg-news-red transition-all duration-300 group-hover/item:w-full" />
+              </span>
+              <span className="font-condensed text-[0.6rem] tracking-[0.15em] uppercase text-muted-foreground group-hover/item:text-news-red transition-colors">
                 open
               </span>
             </motion.li>

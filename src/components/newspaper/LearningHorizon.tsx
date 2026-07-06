@@ -33,20 +33,20 @@ export function LearningHorizon() {
               variants={fadeUp}
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="border-2 border-news-ink bg-card p-6 relative"
+              className="border-2 border-news-ink bg-card p-6 relative [transform-style:preserve-3d]"
             >
-              <div className="absolute top-3 right-3 text-news-red">
+              <div className="absolute top-3 right-3 text-news-red" style={{ transform: "translateZ(40px)" }}>
                 <Compass className="w-5 h-5" />
               </div>
-              <div className="text-4xl mb-3">{track.emoji}</div>
-              <h4 className="font-headline font-bold text-xl mb-3 leading-tight">
+              <div className="text-4xl mb-3" style={{ transform: "translateZ(30px)" }}>{track.emoji}</div>
+              <h4 className="font-headline font-bold text-xl mb-3 leading-tight" style={{ transform: "translateZ(24px)" }}>
                 {track.title}
               </h4>
-              <div className="rule-thin pt-3 flex flex-wrap gap-2">
+              <div className="rule-thin pt-3 flex flex-wrap gap-2" style={{ transform: "translateZ(20px)" }}>
                 {track.items.map((it) => (
                   <motion.span
                     key={it}
-                    whileHover={{ scale: 1.05 }}
+                    whileHover={{ scale: 1.08 }}
                     className="font-condensed text-xs tracking-[0.14em] uppercase border border-border px-2 py-1 bg-background"
                   >
                     {it}

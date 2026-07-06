@@ -70,3 +70,35 @@ Stage Summary:
 - Every project now has both a live deployment link and a GitHub source link.
 - Live links are real, verified reachable (HTTP 200), and styled prominently (red buttons + pulsing badge).
 - No regressions; lint clean, no runtime errors, responsive on mobile and desktop.
+
+---
+Task ID: 4
+Agent: main (Z.ai Code)
+Task: Add interactivity and optimize the newspaper portfolio.
+
+Work Log:
+- Added SpotlightCursor: a soft red "ink spotlight" that follows the cursor via spring-smoothed motion values, pointer-events-none, disabled on touch/coarse pointers.
+- Added MagneticButton: reusable magnetic-pull link wrapper (spring-based x/y toward cursor).
+- Added TiltCard: 3D cursor-tilt wrapper using useMotionValue + useSpring + useTransform.
+- Added SkillMarquee: dual-direction infinite-scrolling band of all skills (Framer Motion linear repeat), with edge gradient fades, inserted between Profile and The Builds.
+- Added ProjectModal: full project detail dialog (shadcn Dialog) with color-band header, year/role meta, description, "From the Newsroom" highlights (staggered reveal), "On the Press" stack chips, Live + Source actions, a11y title/description, custom close button.
+- Rewrote FeaturedProjects with full interactivity:
+  - Live search input ("Search the archives…") with clear button + live result count ("N stories on file").
+  - Tag-filter chips (All + every unique tag), active state styling, click to filter.
+  - useMemo filtering on name/headline/description/tags.
+  - AnimatePresence + layout for smooth add/remove transitions.
+  - Lead story + every card now clickable to open the ProjectModal; added "Click to read" + "Details" affordances.
+  - Empty state with "Clear filters" CTA when no matches.
+- Enhanced SkillsClassifieds: skill items now slide-right on hover with an animated underline fill + "open" label turns red.
+- Enhanced LearningHorizon: cards use preserve-3d with translateZ layered content for depth.
+- Optimization:
+  - StatsTerminal typewriter now only runs when section is in view (useInView once), instead of constantly on mount — saves a running interval when off-screen.
+  - SpotlightCursor uses lazy initial state (no setState-in-effect) + matchMedia change listener.
+  - Marquee uses will-change-transform + linear repeat.
+- Fixed lint: lazy useState init in SpotlightCursor; restructured StatsTerminal effect to satisfy react-hooks/set-state-in-effect rule.
+- Verified with Agent Browser (fresh reload, since HMR left stale filter state): search filters work (e.g. "weather" → only Weather Tracker), tag filters work (JWT → Photowala+Wanderlust, 2 cards), project modal opens with full details, mobile (375px) filter + modal both clean, SkillMarquee renders with proper edge fades, no console/runtime errors, lint clean.
+
+Stage Summary:
+- 5 new interactive components added (SpotlightCursor, MagneticButton, TiltCard, SkillMarquee, ProjectModal) + major FeaturedProjects rewrite (search + tag filters + modal).
+- Optimization: in-view-gated typewriter, lazy pointer detection, will-change hints.
+- All interactions verified working on desktop + mobile; no regressions; lint clean; dev log clean.

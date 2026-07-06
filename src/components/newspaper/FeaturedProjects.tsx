@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useMemo, useState } from "react";
 import { projects, type Project } from "@/lib/portfolio-data";
 import {
   fadeUp,
@@ -9,11 +10,47 @@ import {
   staggerFast,
   viewportOnce,
 } from "./motion";
-import { ArrowUpRight, Star, GitBranch, ExternalLink, Globe } from "lucide-react";
+import {
+  ArrowUpRight,
+  Star,
+  GitBranch,
+  ExternalLink,
+  Globe,
+  Search,
+  X,
+  FileText,
+} from "lucide-react";
+import { ProjectModal } from "./ProjectModal";
+
+/** Collect every unique tag across all projects for the filter chips. */
+const ALL_TAGS = ["All", ...Array.from(new Set(projects.flatMap((p) => p.tags)))];
 
 export function FeaturedProjects() {
+  const [active, setActive] = useState<string>("All");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Project | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
   const lead = projects.find((p) => p.id === "claimsight")!;
-  const rest = projects.filter((p) => p.id !== lead.id);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects.filter((p) => {
+      const tagOk = active === "All" || p.tags.includes(active);
+      const qOk =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.headline.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q));
+      return tagOk && qOk;
+    });
+  }, [active, query]);
+
+  function openProject(p: Project) {
+    setSelected(p);
+    setModalOpen(true);
+  }
 
   return (
     <section id="projects" className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
@@ -36,21 +73,119 @@ export function FeaturedProjects() {
           </span>
         </motion.div>
 
-        {/* Lead story */}
-        <LeadStory project={lead} />
+        {/* Lead story (always shown) */}
+        <LeadStory project={lead} onOpen={() => openProject(lead)} />
 
-        {/* Secondary stories grid */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {rest.map((p, i) => (
-            <StoryCard key={p.id} project={p} index={i} />
-          ))}
-        </div>
+        {/* Filter + search toolbar */}
+        <motion.div
+          variants={fadeUp}
+          className="mt-8 mb-5 flex flex-col gap-3"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            {/* search */}
+            <div className="relative flex-1 max-w-sm">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search the archives…"
+                aria-label="Search projects"
+                className="w-full border-2 border-news-ink bg-background pl-9 pr-9 py-2 font-serif-body text-sm focus:outline-none focus:border-news-red transition-colors"
+              />
+              {query && (
+                <button
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-news-red transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+            <span className="font-condensed text-xs tracking-[0.18em] uppercase text-muted-foreground">
+              {filtered.length} {filtered.length === 1 ? "story" : "stories"} on file
+            </span>
+          </div>
+
+          {/* tag chips */}
+          <div className="flex flex-wrap gap-1.5">
+            {ALL_TAGS.map((tag) => {
+              const isActive = active === tag;
+              return (
+                <button
+                  key={tag}
+                  onClick={() => setActive(tag)}
+                  className={`font-condensed text-[0.7rem] tracking-[0.14em] uppercase px-2.5 py-1 border-2 transition-colors ${
+                    isActive
+                      ? "bg-news-ink text-news-paper border-news-ink"
+                      : "bg-background text-foreground/80 border-border hover:border-news-ink"
+                  }`}
+                >
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Stories grid (filtered, animated) */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filtered
+              .filter((p) => p.id !== lead.id)
+              .map((p) => (
+                <StoryCard
+                  key={p.id}
+                  project={p}
+                  onOpen={() => openProject(p)}
+                />
+              ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {filtered.filter((p) => p.id !== lead.id).length === 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-12 border-2 border-dashed border-border"
+          >
+            <FileText className="w-10 h-10 mx-auto text-muted-foreground mb-3" />
+            <p className="font-headline italic text-xl text-foreground/70">
+              No stories match your search.
+            </p>
+            <button
+              onClick={() => {
+                setActive("All");
+                setQuery("");
+              }}
+              className="mt-3 font-condensed text-xs tracking-[0.2em] uppercase text-news-red hover:underline"
+            >
+              Clear filters
+            </button>
+          </motion.div>
+        )}
       </motion.div>
+
+      <ProjectModal
+        project={selected}
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+      />
     </section>
   );
 }
 
-function LeadStory({ project }: { project: Project }) {
+function LeadStory({
+  project,
+  onOpen,
+}: {
+  project: Project;
+  onOpen: () => void;
+}) {
   return (
     <motion.article
       variants={fadeUp}
@@ -58,33 +193,41 @@ function LeadStory({ project }: { project: Project }) {
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
       className="grid grid-cols-1 lg:grid-cols-2 border-2 border-news-ink bg-card overflow-hidden group"
     >
-      {/* Visual side */}
-      <div
-        className="relative min-h-[260px] sm:min-h-[340px] flex items-center justify-center p-6 overflow-hidden"
+      {/* Visual side — click to open modal */}
+      <button
+        onClick={onOpen}
+        aria-label={`Read ${project.name} details`}
+        className="relative min-h-[260px] sm:min-h-[340px] flex items-center justify-center p-6 overflow-hidden cursor-pointer"
         style={{ backgroundColor: project.accent }}
       >
         <div className="halftone absolute inset-0 opacity-20" />
-        {/* Faux "photo" — big monogram */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={viewportOnce}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative font-headline font-black text-news-paper text-[7rem] sm:text-[10rem] leading-none"
+          className="relative font-headline font-black text-news-paper text-[7rem] sm:text-[10rem] leading-none transition-transform group-hover:scale-105 duration-500"
         >
           {project.name.charAt(0)}
         </motion.div>
         <span className="absolute top-3 left-3 ink-stamp text-news-paper border-news-paper">
           {project.kicker}
         </span>
-        <motion.a
-          href={project.live}
-          target="_blank"
-          rel="noreferrer"
+        <motion.span
           initial={{ opacity: 0, scale: 0.8 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={viewportOnce}
           transition={{ delay: 0.3, duration: 0.5 }}
+          className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-news-paper/90 text-news-ink px-2.5 py-1 font-condensed text-[0.65rem] tracking-[0.2em] uppercase"
+        >
+          <FileText className="w-3 h-3" />
+          Click to read
+        </motion.span>
+        <motion.a
+          href={project.live}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
           whileHover={{ scale: 1.06 }}
           className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-news-paper text-news-ink px-2.5 py-1 font-condensed text-[0.65rem] tracking-[0.2em] uppercase"
         >
@@ -95,7 +238,7 @@ function LeadStory({ project }: { project: Project }) {
           Live
           <ExternalLink className="w-3 h-3" />
         </motion.a>
-      </div>
+      </button>
 
       {/* Text side */}
       <div className="p-6 sm:p-8 flex flex-col justify-center">
@@ -108,9 +251,14 @@ function LeadStory({ project }: { project: Project }) {
             Featured Build
           </span>
         </div>
-        <h4 className="font-headline font-black text-2xl sm:text-4xl leading-[1.05] tracking-tight mb-3">
-          {project.headline}
-        </h4>
+        <button
+          onClick={onOpen}
+          className="text-left group/title"
+        >
+          <h4 className="font-headline font-black text-2xl sm:text-4xl leading-[1.05] tracking-tight mb-3 transition-colors group-hover/title:text-news-red">
+            {project.headline}
+          </h4>
+        </button>
         <p className="font-serif-body text-base leading-relaxed text-foreground/85 mb-5">
           {project.description}
         </p>
@@ -147,33 +295,52 @@ function LeadStory({ project }: { project: Project }) {
             Source
             <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
           </a>
+          <button
+            onClick={onOpen}
+            className="inline-flex items-center gap-2 self-start font-condensed text-sm tracking-[0.18em] uppercase text-muted-foreground hover:text-news-red transition-colors"
+          >
+            <FileText className="w-4 h-4" />
+            Details
+          </button>
         </div>
       </div>
     </motion.article>
   );
 }
 
-function StoryCard({ project, index }: { project: Project; index: number }) {
+function StoryCard({
+  project,
+  onOpen,
+}: {
+  project: Project;
+  onOpen: () => void;
+}) {
   return (
     <motion.article
+      layout
       variants={scaleIn}
+      initial="hidden"
+      animate="show"
+      exit={{ opacity: 0, scale: 0.9 }}
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
       className="border-2 border-news-ink bg-card flex flex-col group relative overflow-hidden"
     >
-      {/* top color band */}
-      <div
-        className="h-24 sm:h-28 relative flex items-end p-4 overflow-hidden"
+      {/* top color band — clickable */}
+      <button
+        onClick={onOpen}
+        aria-label={`Read ${project.name} details`}
+        className="h-24 sm:h-28 relative flex items-end p-4 overflow-hidden cursor-pointer"
         style={{ backgroundColor: project.accent }}
       >
         <div className="halftone absolute inset-0 opacity-20" />
         <span className="absolute top-2 right-2 font-condensed text-news-paper/80 text-[0.65rem] tracking-[0.2em] uppercase">
-          No. {String(index + 2).padStart(2, "0")}
+          {project.year ?? ""}
         </span>
-        <span className="relative font-headline font-black text-news-paper text-4xl leading-none">
+        <span className="relative font-headline font-black text-news-paper text-4xl leading-none transition-transform group-hover:scale-105 duration-500">
           {project.name}
         </span>
-      </div>
+      </button>
 
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between mb-2">
@@ -184,9 +351,11 @@ function StoryCard({ project, index }: { project: Project; index: number }) {
             {project.category}
           </span>
         </div>
-        <h5 className="font-headline font-bold text-xl leading-tight mb-2 group-hover:text-news-red transition-colors">
-          {project.headline}
-        </h5>
+        <button onClick={onOpen} className="text-left">
+          <h5 className="font-headline font-bold text-xl leading-tight mb-2 group-hover:text-news-red transition-colors">
+            {project.headline}
+          </h5>
+        </button>
         <p className="font-serif-body text-sm leading-relaxed text-foreground/80 mb-4 flex-1">
           {project.description}
         </p>
@@ -217,17 +386,20 @@ function StoryCard({ project, index }: { project: Project; index: number }) {
             href={project.repo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-condensed text-xs tracking-[0.16em] uppercase text-news-ink hover:text-news-red transition-colors ml-auto"
+            className="inline-flex items-center gap-1.5 font-condensed text-xs tracking-[0.16em] uppercase text-news-ink hover:text-news-red transition-colors"
           >
             <GitBranch className="w-3.5 h-3.5" />
             Source
           </a>
-          <motion.span
-            whileHover={{ scale: 1.2 }}
-            className="inline-flex items-center gap-1 font-condensed text-xs tracking-[0.14em] uppercase text-muted-foreground"
+          <motion.button
+            onClick={onOpen}
+            whileHover={{ scale: 1.1 }}
+            aria-label={`Read ${project.name} details`}
+            className="inline-flex items-center gap-1 font-condensed text-xs tracking-[0.14em] uppercase text-muted-foreground hover:text-news-red transition-colors ml-auto"
           >
-            <Star className="w-3.5 h-3.5" />
-          </motion.span>
+            <FileText className="w-3.5 h-3.5" />
+            Read
+          </motion.button>
         </div>
       </div>
     </motion.article>

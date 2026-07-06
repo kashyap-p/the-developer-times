@@ -5,15 +5,18 @@ import { BreakingNews } from "@/components/newspaper/BreakingNews";
 import { AboutColumn } from "@/components/newspaper/AboutColumn";
 import { FeaturedProjects } from "@/components/newspaper/FeaturedProjects";
 import { SkillsClassifieds } from "@/components/newspaper/SkillsClassifieds";
+import { SkillMarquee } from "@/components/newspaper/SkillMarquee";
 import { LearningHorizon } from "@/components/newspaper/LearningHorizon";
 import { StatsTerminal } from "@/components/newspaper/StatsTerminal";
 import { ContactSection } from "@/components/newspaper/ContactSection";
 import { NewspaperFooter } from "@/components/newspaper/Footer";
 import { ScrollProgress } from "@/components/newspaper/ScrollProgress";
+import { SpotlightCursor } from "@/components/newspaper/SpotlightCursor";
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SpotlightCursor />
       <ScrollProgress />
       <Masthead />
       <TickerBar />
@@ -22,6 +25,7 @@ export default function Home() {
         <BreakingNews />
         <div className="double-rule mx-auto max-w-7xl" />
         <AboutColumn />
+        <SkillMarquee />
         <div className="double-rule mx-auto max-w-7xl" />
         <FeaturedProjects />
         <div className="double-rule mx-auto max-w-7xl" />

@@ -73,6 +73,10 @@ export type Project = {
   live: string;
   featured?: boolean;
   accent?: string;
+  year?: string;
+  role?: string;
+  highlights?: string[];
+  stack?: string[];
 };
 
 export const projects: Project[] = [
@@ -89,6 +93,15 @@ export const projects: Project[] = [
     live: "https://claimsight-steel.vercel.app/",
     featured: true,
     accent: "#a01c14",
+    year: "2025",
+    role: "Architect & Full-Stack Lead",
+    highlights: [
+      "Nine specialized agents orchestrated via LangGraph — intake, policy retrieval, damage vision, fraud, adjudication, auditor QA and more.",
+      "Retrieval-Augmented Generation over a policy corpus so every verdict is cited back to source clauses.",
+      "Vision-based vehicle damage assessment with multimodal AI for severity scoring.",
+      "Auditor QA gate that blocks unsigned verdicts, enforcing a human-in-the-loop checkpoint.",
+    ],
+    stack: ["LangGraph", "LangChain", "Python", "Flask", "RAG", "Vector DB", "Vision AI"],
   },
   {
     id: "photowala",
@@ -103,6 +116,15 @@ export const projects: Project[] = [
     live: "https://photowala-bayad.vercel.app",
     featured: true,
     accent: "#6b5b3e",
+    year: "2025",
+    role: "Full-Stack Developer",
+    highlights: [
+      "JWT-based auth with secure session handling and route protection.",
+      "Cloudinary CDN for fast, optimized image delivery with on-the-fly transforms.",
+      "Lazy-loading galleries for smooth scrolling through large photo sets.",
+      "Likes, comments and user profiles for a complete social gallery loop.",
+    ],
+    stack: ["Node.js", "Express", "MongoDB", "Cloudinary", "JWT", "EJS", "Tailwind"],
   },
   {
     id: "wanderlust",
@@ -117,6 +139,15 @@ export const projects: Project[] = [
     live: "https://wanderlust-nodejs-project-rho.vercel.app/",
     featured: true,
     accent: "#2f4858",
+    year: "2024",
+    role: "Full-Stack Developer",
+    highlights: [
+      "Live search across listings with instant filtering.",
+      "Ten category filters (beaches, mountains, cities, etc.) for fast discovery.",
+      "Key-free interactive maps using OpenStreetMap — no API key required.",
+      "Dark mode, favorites and a fully responsive layout across devices.",
+    ],
+    stack: ["Node.js", "Express", "MongoDB", "OpenStreetMap", "JWT", "Bootstrap", "EJS"],
   },
   {
     id: "weather-tracker",
@@ -131,6 +162,15 @@ export const projects: Project[] = [
     live: "https://kashyap-p.github.io/weather-tracker/",
     featured: false,
     accent: "#4a5d3a",
+    year: "2024",
+    role: "Frontend Developer",
+    highlights: [
+      "Glassmorphism UI with frosted-glass cards and depth.",
+      "Dynamic backgrounds that shift with current weather conditions.",
+      "Particle effects and animated weather icons for a living dashboard.",
+      "Zero API keys — uses open-meteo so it works the moment you open it.",
+    ],
+    stack: ["Vanilla JS", "Open-Meteo", "Canvas", "CSS", "HTML"],
   },
   {
     id: "amberpress",
@@ -145,6 +185,14 @@ export const projects: Project[] = [
     live: "https://amberpress.vercel.app",
     featured: false,
     accent: "#8a6d3b",
+    year: "2025",
+    role: "Solo Builder",
+    highlights: [
+      "An exploration of structured, type-driven publishing.",
+      "Typography-first layout bridging print aesthetics and the screen.",
+      "Built on the modern Next.js stack with Tailwind and Prisma.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind", "Prisma", "Vercel"],
   },
 ];
 
