@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-lora);
+  --font-mono: var(--font-mono-plex);
+  --font-playfair: var(--font-playfair);
+  --font-lora: var(--font-lora);
+  --font-bebas: var(--font-bebas);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-news-red: var(--news-red);
+  --color-news-ink: var(--news-ink);
+  --color-news-paper: var(--news-paper);
+  --color-news-cream: var(--news-cream);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.25rem;
+  /* Newsprint palette */
+  --news-paper: #f4efe2; /* warm newsprint */
+  --news-cream: #ebe4d2; /* slightly darker paper */
+  --news-ink: #1a1714; /* near-black ink */
+  --news-red: #a01c14; /* classic newspaper red */
+
+  --background: var(--news-paper);
+  --foreground: var(--news-ink);
+  --card: #fbf7ec;
+  --card-foreground: var(--news-ink);
+  --popover: #fbf7ec;
+  --popover-foreground: var(--news-ink);
+  --primary: var(--news-ink);
+  --primary-foreground: var(--news-paper);
+  --secondary: var(--news-cream);
+  --secondary-foreground: var(--news-ink);
+  --muted: var(--news-cream);
+  --muted-foreground: #5c5347;
+  --accent: var(--news-cream);
+  --accent-foreground: var(--news-ink);
+  --destructive: var(--news-red);
+  --border: #c9bfa8;
+  --input: #c9bfa8;
+  --ring: var(--news-red);
+  --chart-1: #a01c14;
+  --chart-2: #6b5b3e;
+  --chart-3: #2f4858;
+  --chart-4: #8a6d3b;
+  --chart-5: #4a5d3a;
+  --sidebar: var(--news-cream);
+  --sidebar-foreground: var(--news-ink);
+  --sidebar-primary: var(--news-ink);
+  --sidebar-primary-foreground: var(--news-paper);
+  --sidebar-accent: var(--news-cream);
+  --sidebar-accent-foreground: var(--news-ink);
+  --sidebar-border: #c9bfa8;
+  --sidebar-ring: var(--news-red);
+}
+
+.dark {
+  --news-paper: #16130f;
+  --news-cream: #1f1b16;
+  --news-ink: #ece3cf;
+  --news-red: #d94436;
+  --background: var(--news-paper);
+  --foreground: var(--news-ink);
+  --card: #211c17;
+  --card-foreground: var(--news-ink);
+  --popover: #211c17;
+  --popover-foreground: var(--news-ink);
+  --primary: var(--news-ink);
+  --primary-foreground: var(--news-paper);
+  --secondary: #2a241d;
+  --secondary-foreground: var(--news-ink);
+  --muted: #2a241d;
+  --muted-foreground: #9b8f78;
+  --accent: #2a241d;
+  --accent-foreground: var(--news-ink);
+  --destructive: var(--news-red);
+  --border: #3a3127;
+  --input: #3a3127;
+  --ring: var(--news-red);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-lora), Georgia, "Times New Roman", serif;
+    /* subtle newsprint texture */
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(160, 28, 20, 0.02), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(26, 23, 20, 0.03), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .font-headline {
+    font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  }
+  .font-serif-body {
+    font-family: var(--font-lora), Georgia, serif;
+  }
+  .font-condensed {
+    font-family: var(--font-bebas), "Arial Narrow", sans-serif;
+    letter-spacing: 0.02em;
+  }
+  .font-mono-plex {
+    font-family: var(--font-mono-plex), "Courier New", monospace;
+  }
+
+  /* Drop cap for first paragraph of an article */
+  .drop-cap::first-letter {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-weight: 900;
+    float: left;
+    font-size: 4.2rem;
+    line-height: 0.82;
+    padding-right: 0.6rem;
+    padding-top: 0.25rem;
+    color: var(--news-red);
+  }
+
+  /* Newspaper columns */
+  .news-columns {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--border);
+  }
+  .news-columns-3 {
+    column-count: 3;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--border);
+  }
+  @media (max-width: 768px) {
+    .news-columns,
+    .news-columns-3 {
+      column-count: 1;
+    }
+  }
+
+  /* Double rule like classic newspapers */
+  .double-rule {
+    border-top: 3px double var(--news-ink);
+  }
+  .double-rule-bottom {
+    border-bottom: 3px double var(--news-ink);
+  }
+
+  /* thick + thin rule */
+  .rule-thick {
+    border-top: 4px solid var(--news-ink);
+  }
+  .rule-thin {
+    border-top: 1px solid var(--news-ink);
+  }
+
+  .ink-stamp {
+    display: inline-block;
+    border: 2px solid var(--news-red);
+    color: var(--news-red);
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-bebas), sans-serif;
+    letter-spacing: 0.12em;
+    transform: rotate(-2deg);
+  }
+}
+
+/* Custom scrollbar for long lists */
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: var(--news-ink);
+  border-radius: 0;
+  opacity: 0.4;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--news-red);
+}
+
+/* Marquee animation fallback */
+@keyframes news-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-ticker {
+  animation: news-ticker 38s linear infinite;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Halftone dot pattern for accents */
+.halftone {
+  background-image: radial-gradient(var(--news-ink) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+  opacity: 0.12;
+}
+
+/* selection */
+::selection {
+  background: var(--news-red);
+  color: var(--news-paper);
+}
