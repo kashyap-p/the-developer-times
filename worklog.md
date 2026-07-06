@@ -121,3 +121,36 @@ Work Log:
 Stage Summary:
 - Page scrollbar + all card/modal/nav/terminal scrollbars now modern: rounded pill thumbs, ink↔red animated gradient, hover glow, Firefox support, reduced-motion safe.
 - No regressions; lint clean; dev log clean.
+
+---
+Task ID: 6
+Agent: main (Z.ai Code)
+Task: Display correct project build years, make contact form work, add cinematic 3-sec newspaper logo intro, add website favicon, and audit code.
+
+Work Log:
+- Extracted REAL repo creation dates from saved GitHub repo JSON (createdAt field):
+  - ClaimSight: 2026-07-02, Photowala: 2026-07-04, Wanderlust: 2024-03-11 (genuinely older!), Weather Tracker: 2026-06-26, AmberPress: 2026-07-03.
+- Added `created` (ISO) + `year` fields to all 5 projects in portfolio-data.ts with the correct years (4× 2026, 1× 2024).
+- LeadStory: added "Est. YYYY" label with Calendar icon to the category meta row.
+- StoryCard: replaced the small top-right year with a prominent "Built YYYY" label + Calendar icon in the card's meta row.
+- Contact form (real backend):
+  - Confirmed ContactMessage Prisma model exists; ran `bun run db:push` (already in sync).
+  - Created src/app/api/contact/route.ts (POST handler): validates email shape + message length (5–5000 chars), persists to SQLite via Prisma, returns 201 with id+createdAt or 422 with error. GET returns 405.
+  - Rewrote ContactSection form to POST to /api/contact with loading state ("Filing…" + spinner), success toast, error toast, disabled-while-submitting.
+  - Verified end-to-end: browser submit → "Story filed ✓" toast + button → "FILED — THANK YOU"; direct API test → 422 on bad email, 201 + DB INSERT on valid; confirmed row saved in ContactMessage table.
+- Cinematic intro:
+  - Created CinematicIntro.tsx — full-screen dark overlay, ~3.2s, plays once per session (sessionStorage guard). Top + bottom newsprint curtains split open; red "★ Est. 2024 ★" stamp spins in; "The Developer Times" title rises word-by-word; subtitle fades; red rule sweeps; "Loading the press…" hint. Skippable via click / Esc / tap. Scroll locked during intro. Lazy useState init (no setState-in-effect).
+  - Added <CinematicIntro /> to page.tsx.
+  - Verified desktop + mobile (375px): title readable, stamp visible, auto-dismisses after ~3s to reveal main page.
+- Favicon:
+  - Created public/favicon.svg — newspaper-style: dark ink rounded square, folded paper page with cream gradient, red masthead bar, "T" monogram, star accents.
+  - Updated layout.tsx metadata.icons (icon, shortcut, apple — all SVG).
+  - Verified served at /favicon.svg (200, image/svg+xml) and 3 link tags present in HTML head.
+- Audit: ESLint clean (resolved react-hooks/immutability + set-state-in-effect in CinematicIntro via useCallback + lazy useState init); dev log shows real POST /api/contact 201 + INSERT SQL, no runtime/console errors; no overlaps on desktop or mobile.
+
+Stage Summary:
+- Project section now shows CORRECT real build years (Est. 2026 on lead, Built 2024/2026 on cards) sourced from GitHub's createdAt.
+- Contact form is a real working backend: POST /api/contact → Prisma → SQLite, with validation + loading/success/error states. Verified DB row persisted.
+- Cinematic 3-sec newspaper logo intro plays once per session, skippable, scroll-locked, responsive.
+- Custom SVG newspaper favicon served and referenced in head.
+- Full code audit: lint clean, no errors, all features browser-verified on desktop + mobile.

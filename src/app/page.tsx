@@ -12,10 +12,12 @@ import { ContactSection } from "@/components/newspaper/ContactSection";
 import { NewspaperFooter } from "@/components/newspaper/Footer";
 import { ScrollProgress } from "@/components/newspaper/ScrollProgress";
 import { SpotlightCursor } from "@/components/newspaper/SpotlightCursor";
+import { CinematicIntro } from "@/components/newspaper/CinematicIntro";
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <CinematicIntro />
       <SpotlightCursor />
       <ScrollProgress />
       <Masthead />

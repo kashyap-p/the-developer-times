@@ -19,6 +19,7 @@ import {
   Search,
   X,
   FileText,
+  Calendar,
 } from "lucide-react";
 import { ProjectModal } from "./ProjectModal";
 
@@ -250,6 +251,11 @@ function LeadStory({
           <span className="font-condensed text-xs tracking-[0.2em] uppercase text-muted-foreground">
             Featured Build
           </span>
+          <span className="text-border">|</span>
+          <span className="font-condensed text-xs tracking-[0.2em] uppercase text-foreground/70 inline-flex items-center gap-1">
+            <Calendar className="w-3.5 h-3.5 text-news-red" />
+            Est. {project.year}
+          </span>
         </div>
         <button
           onClick={onOpen}
@@ -343,12 +349,13 @@ function StoryCard({
       </button>
 
       <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center justify-between mb-2 gap-2">
           <span className="font-condensed text-[0.7rem] tracking-[0.22em] uppercase text-news-red">
             {project.kicker}
           </span>
-          <span className="font-condensed text-[0.7rem] tracking-[0.18em] uppercase text-muted-foreground">
-            {project.category}
+          <span className="font-condensed text-[0.7rem] tracking-[0.18em] uppercase text-muted-foreground inline-flex items-center gap-1 shrink-0">
+            <Calendar className="w-3 h-3 text-news-red" />
+            Built {project.year}
           </span>
         </div>
         <button onClick={onOpen} className="text-left">

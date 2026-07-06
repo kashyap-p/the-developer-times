@@ -45,6 +45,13 @@ export const metadata: Metadata = {
     "ClaimSight",
   ],
   authors: [{ name: "Kashyap Patel" }],
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicon.svg"],
+    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
   openGraph: {
     title: "The Developer Times — Kashyap Patel",
     description:

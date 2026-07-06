@@ -73,6 +73,9 @@ export type Project = {
   live: string;
   featured?: boolean;
   accent?: string;
+  /** ISO date the repo was created on GitHub (real, sourced from GitHub API). */
+  created?: string;
+  /** Human-readable build year, derived from `created`. */
   year?: string;
   role?: string;
   highlights?: string[];
@@ -93,7 +96,8 @@ export const projects: Project[] = [
     live: "https://claimsight-steel.vercel.app/",
     featured: true,
     accent: "#a01c14",
-    year: "2025",
+    created: "2026-07-02",
+    year: "2026",
     role: "Architect & Full-Stack Lead",
     highlights: [
       "Nine specialized agents orchestrated via LangGraph — intake, policy retrieval, damage vision, fraud, adjudication, auditor QA and more.",
@@ -116,7 +120,8 @@ export const projects: Project[] = [
     live: "https://photowala-bayad.vercel.app",
     featured: true,
     accent: "#6b5b3e",
-    year: "2025",
+    created: "2026-07-04",
+    year: "2026",
     role: "Full-Stack Developer",
     highlights: [
       "JWT-based auth with secure session handling and route protection.",
@@ -139,6 +144,7 @@ export const projects: Project[] = [
     live: "https://wanderlust-nodejs-project-rho.vercel.app/",
     featured: true,
     accent: "#2f4858",
+    created: "2024-03-11",
     year: "2024",
     role: "Full-Stack Developer",
     highlights: [
@@ -162,7 +168,8 @@ export const projects: Project[] = [
     live: "https://kashyap-p.github.io/weather-tracker/",
     featured: false,
     accent: "#4a5d3a",
-    year: "2024",
+    created: "2026-06-26",
+    year: "2026",
     role: "Frontend Developer",
     highlights: [
       "Glassmorphism UI with frosted-glass cards and depth.",
@@ -185,7 +192,8 @@ export const projects: Project[] = [
     live: "https://amberpress.vercel.app",
     featured: false,
     accent: "#8a6d3b",
-    year: "2025",
+    created: "2026-07-03",
+    year: "2026",
     role: "Solo Builder",
     highlights: [
       "An exploration of structured, type-driven publishing.",

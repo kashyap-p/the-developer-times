@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="10" fill="#1a1714"/>
+  <rect x="8" y="9" width="40" height="46" rx="2" fill="#f4efe2" stroke="#1a1714" stroke-width="2"/>
+  <rect x="46" y="13" width="10" height="42" rx="2" fill="#ebe4d2" stroke="#1a1714" stroke-width="2"/>
+  <rect x="13" y="15" width="28" height="3" fill="#1a1714"/>
+  <rect x="13" y="21" width="20" height="2" fill="#a01c14"/>
+  <line x1="13" y1="28" x2="41" y2="28" stroke="#1a1714" stroke-width="1"/>
+  <line x1="13" y1="32" x2="41" y2="32" stroke="#1a1714" stroke-width="1"/>
+  <line x1="13" y1="36" x2="41" y2="36" stroke="#1a1714" stroke-width="1"/>
+  <line x1="13" y1="40" x2="38" y2="40" stroke="#1a1714" stroke-width="1"/>
+  <line x1="13" y1="44" x2="41" y2="44" stroke="#1a1714" stroke-width="1"/>
+  <line x1="13" y1="48" x2="35" y2="48" stroke="#1a1714" stroke-width="1"/>
+  <text x="28" y="52" font-family="Georgia, serif" font-weight="900" font-size="9" fill="#a01c14" text-anchor="middle">DT</text>
+</svg>

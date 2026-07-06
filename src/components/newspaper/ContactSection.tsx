@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { portfolio } from "@/lib/portfolio-data";
 import { fadeUp, staggerContainer, viewportOnce } from "./motion";
-import { Github, Mail, Send, CheckCircle2 } from "lucide-react";
+import { Github, Mail, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export function ContactSection() {
@@ -12,9 +12,11 @@ export function ContactSection() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitting) return;
     if (!email.trim() || !message.trim()) {
       toast({
         title: "Hold the press!",
@@ -23,14 +25,37 @@ export function ContactSection() {
       });
       return;
     }
-    setSent(true);
-    toast({
-      title: "Story filed. ✓",
-      description: `Your dispatch has been routed to ${portfolio.name}. Expect a reply soon.`,
-    });
-    setEmail("");
-    setMessage("");
-    setTimeout(() => setSent(false), 4000);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), message: message.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Failed to file your story.");
+      }
+      setSent(true);
+      toast({
+        title: "Story filed. ✓",
+        description: `Your dispatch has been routed to ${portfolio.name}. Expect a reply soon.`,
+      });
+      setEmail("");
+      setMessage("");
+      setTimeout(() => setSent(false), 4000);
+    } catch (err) {
+      toast({
+        title: "Press room error",
+        description:
+          err instanceof Error
+            ? err.message
+            : "Couldn't file your story. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -125,13 +150,18 @@ export function ContactSection() {
             </label>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 bg-news-ink text-news-paper px-5 py-3 font-condensed text-sm tracking-[0.2em] uppercase hover:bg-news-red transition-colors disabled:opacity-60"
-              disabled={sent}
+              className="inline-flex items-center justify-center gap-2 bg-news-ink text-news-paper px-5 py-3 font-condensed text-sm tracking-[0.2em] uppercase hover:bg-news-red transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              disabled={sent || submitting}
             >
               {sent ? (
                 <>
                   <CheckCircle2 className="w-4 h-4" />
                   Filed — Thank You
+                </>
+              ) : submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Filing…
                 </>
               ) : (
                 <>
