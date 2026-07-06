@@ -1,21 +1,71 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
-function getEdition() {
-  const now = new Date();
-  const day = now.toLocaleDateString("en-US", { weekday: "long" });
-  const month = now.toLocaleDateString("en-US", { month: "long" });
-  const date = now.getDate();
-  const year = now.getFullYear();
-  // Fake "Vol." and "No." that feel like a real paper
-  const vol = 1;
-  const no = 7;
-  return { day, month, date, year, vol, no };
+type Edition = {
+  day: string;
+  month: string;
+  date: number;
+  year: number;
+  vol: number;
+  no: number;
+};
+
+/** Build the edition object for a given date. */
+function buildEdition(d: Date): Edition {
+  return {
+    day: d.toLocaleDateString("en-US", { weekday: "long" }),
+    month: d.toLocaleDateString("en-US", { month: "long" }),
+    date: d.getDate(),
+    year: d.getFullYear(),
+    // Stable, paper-like volume/issue numbers.
+    vol: 1,
+    no: 7,
+  };
+}
+
+/**
+ * Returns a live edition object that updates automatically when the
+ * calendar day rolls over (checked every minute), so the masthead
+ * always shows the actual current date — even if the page is left
+ * open across midnight. Returns `null` until mounted to avoid any
+ * server/client hydration mismatch.
+ */
+function useLiveEdition(): Edition | null {
+  const [edition, setEdition] = useState<Edition | null>(null);
+
+  // Live edition — set on mount, then re-checked every minute so the
+  // date rolls over automatically if the page is left open past midnight.
+  useEffect(() => {
+    // Set immediately on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEdition(buildEdition(new Date()));
+
+    // Check once a minute whether the day has changed.
+    const id = setInterval(() => {
+      const next = buildEdition(new Date());
+      setEdition((prev) => {
+        if (
+          prev &&
+          prev.date === next.date &&
+          prev.month === next.month &&
+          prev.year === next.year
+        ) {
+          return prev; // unchanged — no re-render
+        }
+        return next; // day rolled over — update
+      });
+    }, 60_000);
+
+    return () => clearInterval(id);
+  }, []);
+
+  return edition;
 }
 
 export function Masthead() {
-  const e = getEdition();
+  const e = useLiveEdition();
 
   return (
     <motion.header
@@ -28,15 +78,25 @@ export function Masthead() {
       <div className="rule-thin" />
       {/* top meta row */}
       <div className="mx-auto flex max-w-7xl items-center justify-between flex-wrap gap-x-3 gap-y-0.5 px-3 sm:px-4 py-1.5 text-[0.58rem] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-muted-foreground font-condensed">
-        <span className="hidden sm:inline">
-          {e.day}, {e.month} {e.date}, {e.year}
-        </span>
-        <span className="sm:hidden">
-          {e.month} {e.date}, {e.year}
-        </span>
+        {/* Date — live, auto-updating. Placeholder until mounted to avoid hydration mismatch. */}
+        {e ? (
+          <>
+            <span className="hidden sm:inline">
+              {e.day}, {e.month} {e.date}, {e.year}
+            </span>
+            <span className="sm:hidden">
+              {e.month} {e.date}, {e.year}
+            </span>
+          </>
+        ) : (
+          // Reserve space so the layout doesn't jump on hydration.
+          <span className="hidden sm:inline" aria-hidden>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          </span>
+        )}
         <span className="text-news-red font-semibold">★ Est. 2024 ★</span>
         <span>
-          Vol. {e.vol} · No. {e.no} · {portfolioEdition()}
+          Vol. {e?.vol ?? 1} · No. {e?.no ?? 7} · Developer Ed.
         </span>
       </div>
 
@@ -72,8 +132,4 @@ export function Masthead() {
       </div>
     </motion.header>
   );
-}
-
-function portfolioEdition() {
-  return "Developer Ed.";
 }

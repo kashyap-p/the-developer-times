@@ -154,3 +154,21 @@ Stage Summary:
 - Cinematic 3-sec newspaper logo intro plays once per session, skippable, scroll-locked, responsive.
 - Custom SVG newspaper favicon served and referenced in head.
 - Full code audit: lint clean, no errors, all features browser-verified on desktop + mobile.
+
+---
+Task ID: 7
+Agent: main (Z.ai Code)
+Task: Make the masthead date update automatically and show the actual current date every day.
+
+Work Log:
+- Rewrote Masthead date logic with a `useLiveEdition()` hook:
+  - State initialized to `null` and set on mount (avoids server/client hydration mismatch — server renders a non-breaking-space placeholder, client fills the real date in after hydration).
+  - A 60-second interval re-checks `new Date()` and only updates state when the calendar day actually changes (compares date/month/year), so it costs nothing on steady-state renders but rolls the date over automatically if the page is left open past midnight.
+  - Returns `{day, month, date, year, vol, no}` built via `toLocaleDateString` for proper long-form weekday + month.
+- Removed the old `getEdition()` that computed the date once at render time (correct on first load only, no live update, prone to hydration mismatch).
+- Vol/No now render with `e?.vol ?? 1` fallback so the layout is stable before mount.
+- Lint: disabled react-hooks/set-state-in-effect for the legitimate mount-time setEdition (interval-based live update pattern, same as StatsTerminal typewriter).
+- Verified with Agent Browser: top-left shows "MONDAY, JULY 6, 2026" matching actual system date (Mon Jul 6 2026); mobile shows "July 6, 2026". No hydration warnings in console, dev log clean, lint clean.
+
+Stage Summary:
+- Masthead date is now live and auto-updating: shows the real current date every day, rolls over at midnight if the page stays open, and is hydration-safe.
