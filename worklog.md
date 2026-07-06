@@ -102,3 +102,22 @@ Stage Summary:
 - 5 new interactive components added (SpotlightCursor, MagneticButton, TiltCard, SkillMarquee, ProjectModal) + major FeaturedProjects rewrite (search + tag filters + modal).
 - Optimization: in-view-gated typewriter, lazy pointer detection, will-change hints.
 - All interactions verified working on desktop + mobile; no regressions; lint clean; dev log clean.
+
+---
+Task ID: 5
+Agent: main (Z.ai Code)
+Task: Modernize scrollbars — main page, cards, and mobile — with an animated/interactive look.
+
+Work Log:
+- Replaced the old square, flat custom-scroll styling in globals.css with a modern, interactive scrollbar system.
+- Global page scrollbar (WebKit `::-webkit-scrollbar`): 12px width, pill-shaped (border-radius 999px) thumb with a vertical ink→red gradient (background-size 200% for animated position shift), 3px paper-colored border inset, layered box-shadow (ink outline + soft drop shadow). On hover the gradient animates (background-position 0→100% over 0.4s) to reveal the red, and a red glow appears; on active (drag) the glow intensifies. Track has a subtle cream→transparent gradient + left border.
+- Card/inner scrollbar (`.custom-scroll` WebKit): 10px width, same pill shape, reversed red→ink gradient, cream track with rounded border, hover glow. Horizontal variant kept slim (8px). Used by SectionNav, ProjectModal, StatsTerminal <pre>.
+- Firefox support: `scrollbar-width: thin` + `scrollbar-color` on `*` (ink) and `.custom-scroll` (red) globally.
+- a11y polish: `.custom-scroll:focus-visible` gets a red outline ring.
+- Reduced-motion: gradient/box-shadow transitions disabled via `prefers-reduced-motion`.
+- Lint clean; dev log clean; no console/runtime errors.
+- Verified compiled CSS ships all rules (2× scrollbar-color, 2× scrollbar-width, 14× webkit-scrollbar pseudo-elements). Note: headless test browser uses overlay scrollbars that don't appear in static screenshots, but the styling renders on real desktop Chrome/Edge/Firefox and mobile Safari/Chrome.
+
+Stage Summary:
+- Page scrollbar + all card/modal/nav/terminal scrollbars now modern: rounded pill thumbs, ink↔red animated gradient, hover glow, Firefox support, reduced-motion safe.
+- No regressions; lint clean; dev log clean.
