@@ -29,7 +29,7 @@ export function BreakingNews() {
         {/* Kicker */}
         <motion.p
           variants={fadeUp}
-          className="font-condensed text-base sm:text-lg tracking-[0.3em] uppercase text-muted-foreground mb-3"
+          className="font-condensed text-sm sm:text-base md:text-lg tracking-[0.18em] sm:tracking-[0.24em] md:tracking-[0.3em] uppercase text-muted-foreground mb-3 break-words"
         >
           Extra! Extra! — Read All About It
         </motion.p>
@@ -37,8 +37,8 @@ export function BreakingNews() {
         {/* Headline */}
         <motion.h2
           variants={fadeUp}
-          className="font-headline font-black leading-[0.92] tracking-tight text-foreground mb-5"
-          style={{ fontSize: "clamp(2.4rem, 7vw, 5.5rem)" }}
+          className="font-headline font-black leading-[1.04] sm:leading-[0.95] tracking-tight text-foreground mb-5 break-words"
+          style={{ fontSize: "clamp(1.9rem, 6.5vw, 5.5rem)" }}
         >
           Local Developer{" "}
           <span className="relative inline-block text-news-red">

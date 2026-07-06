@@ -23,3 +23,23 @@ Stage Summary:
 - Framer Motion animations throughout: scroll progress bar, staggered reveals, animated headline underline, hover lift on cards, typewriter terminal, layoutId nav underline, ticker marquee.
 - Sticky footer, fully responsive (mobile-first), accessible semantic structure.
 - Dev server running on port 3000, lint clean, no runtime errors.
+
+---
+Task ID: 2
+Agent: main (Z.ai Code)
+Task: Fix overlap issue where "A Newspaper of Code, Craft & Curiosity" subtitle overlapped/was truncated against "The Developer Times" title, and audit the whole page for the same class of issues.
+
+Work Log:
+- Diagnosed root cause: subtitle used tracking-[0.32em] (very wide letter-spacing) + tiny mt-1 margin, and title used clamp(2.6rem,9vw,7rem) with tight leading-[0.9]; at narrow/preview widths the title wrapped and collided with the subtitle, while the over-wide subtitle overflowed horizontally and got clipped (user saw "Curiosit" truncated).
+- Fixed Masthead nameplate: title clamp lowered to (2rem, 8.5vw, 7rem), leading responsive [1.05] on mobile / [0.92] on sm+, added break-words + overflow-hidden container; subtitle tracking now responsive [0.18em]/[0.24em]/[0.32em] at sm/md, font-size responsive down to 0.55rem, mt-2 on mobile, break-words.
+- Fixed BreakingNews kicker: tracking responsive [0.18em]/[0.24em]/[0.3em], size responsive text-sm→lg, break-words.
+- Fixed BreakingNews headline: clamp lowered to (1.9rem, 6.5vw, 5.5rem), leading responsive [1.04]/[0.95], break-words.
+- Made all 6 section-title bars (Profile/Builds/Classifieds/Horizon/Stats/Wire Room) flex-wrap + gap-2 so the title and "§ 0X" label never collide on narrow screens.
+- Tightened Masthead top meta row: responsive px/tracking/font-size + flex-wrap so date/Est/Vol-No never overflow.
+- Ran ESLint: clean.
+- Re-verified with Agent Browser at widths 320, 360, 375, 414, 480, 600, 768, 1024, 1440 — VLM confirmed subtitle fully readable, not truncated, no overlap with title at every width.
+- Full-page VLM overlap audit on both 375px and 1440px returned "NO OVERLAP ISSUES".
+
+Stage Summary:
+- Overlap/truncation bug fixed site-wide; masthead subtitle now fully readable at all viewport widths including the narrow preview panel.
+- No regressions; lint clean, dev log clean, no runtime errors.

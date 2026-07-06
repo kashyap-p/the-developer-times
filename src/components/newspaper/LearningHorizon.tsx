@@ -16,7 +16,7 @@ export function LearningHorizon() {
       >
         <motion.div
           variants={fadeUp}
-          className="flex items-end justify-between mb-6 double-rule-bottom pb-2"
+          className="flex items-end justify-between flex-wrap gap-2 mb-6 double-rule-bottom pb-2"
         >
           <h3 className="font-headline font-black text-3xl sm:text-5xl tracking-tight">
             On the Horizon

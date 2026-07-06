@@ -27,7 +27,7 @@ export function Masthead() {
       {/* top thin rule line */}
       <div className="rule-thin" />
       {/* top meta row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-[0.62rem] sm:text-xs uppercase tracking-[0.18em] text-muted-foreground font-condensed">
+      <div className="mx-auto flex max-w-7xl items-center justify-between flex-wrap gap-x-3 gap-y-0.5 px-3 sm:px-4 py-1.5 text-[0.58rem] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-muted-foreground font-condensed">
         <span className="hidden sm:inline">
           {e.day}, {e.month} {e.date}, {e.year}
         </span>
@@ -41,14 +41,14 @@ export function Masthead() {
       </div>
 
       {/* nameplate */}
-      <div className="relative mx-auto max-w-7xl px-4 pt-2 pb-3 text-center">
+      <div className="relative mx-auto max-w-7xl px-3 sm:px-4 pt-2 pb-3 text-center overflow-hidden">
         <motion.h1
           initial={{ opacity: 0, y: -16, letterSpacing: "0.05em" }}
           animate={{ opacity: 1, y: 0, letterSpacing: "0.02em" }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="font-headline font-black leading-[0.9] tracking-tight text-foreground"
+          className="font-headline font-black leading-[1.05] sm:leading-[0.92] tracking-tight text-foreground break-words"
           style={{
-            fontSize: "clamp(2.6rem, 9vw, 7rem)",
+            fontSize: "clamp(2rem, 8.5vw, 7rem)",
           }}
         >
           The Developer Times
@@ -57,7 +57,7 @@ export function Masthead() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-1 font-condensed tracking-[0.32em] text-[0.6rem] sm:text-xs uppercase text-muted-foreground"
+          className="mt-2 sm:mt-1 font-condensed tracking-[0.18em] sm:tracking-[0.24em] md:tracking-[0.32em] text-[0.55rem] sm:text-[0.65rem] md:text-xs uppercase text-muted-foreground break-words"
         >
           A Newspaper of Code, Craft &amp; Curiosity
         </motion.p>
