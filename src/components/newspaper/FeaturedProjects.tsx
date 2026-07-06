@@ -9,7 +9,7 @@ import {
   staggerFast,
   viewportOnce,
 } from "./motion";
-import { ArrowUpRight, Star, GitBranch } from "lucide-react";
+import { ArrowUpRight, Star, GitBranch, ExternalLink, Globe } from "lucide-react";
 
 export function FeaturedProjects() {
   const lead = projects.find((p) => p.id === "claimsight")!;
@@ -77,9 +77,24 @@ function LeadStory({ project }: { project: Project }) {
         <span className="absolute top-3 left-3 ink-stamp text-news-paper border-news-paper">
           {project.kicker}
         </span>
-        <span className="absolute bottom-3 right-3 font-condensed text-news-paper/80 text-xs tracking-[0.2em] uppercase">
-          Exclusive
-        </span>
+        <motion.a
+          href={project.live}
+          target="_blank"
+          rel="noreferrer"
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={viewportOnce}
+          transition={{ delay: 0.3, duration: 0.5 }}
+          whileHover={{ scale: 1.06 }}
+          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-news-paper text-news-ink px-2.5 py-1 font-condensed text-[0.65rem] tracking-[0.2em] uppercase"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-news-red opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-news-red" />
+          </span>
+          Live
+          <ExternalLink className="w-3 h-3" />
+        </motion.a>
       </div>
 
       {/* Text side */}
@@ -109,15 +124,30 @@ function LeadStory({ project }: { project: Project }) {
             </span>
           ))}
         </div>
-        <a
-          href={project.repo}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 self-start font-condensed text-sm tracking-[0.18em] uppercase text-news-ink hover:text-news-red transition-colors group/link"
-        >
-          Read the full story
-          <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <motion.a
+            href={project.live}
+            target="_blank"
+            rel="noreferrer"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 bg-news-red text-news-paper px-4 py-2.5 font-condensed text-sm tracking-[0.18em] uppercase hover:bg-news-ink transition-colors"
+          >
+            <Globe className="w-4 h-4" />
+            Read it Live
+            <ExternalLink className="w-3.5 h-3.5" />
+          </motion.a>
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 self-start font-condensed text-sm tracking-[0.18em] uppercase text-news-ink hover:text-news-red transition-colors group/link"
+          >
+            <GitBranch className="w-4 h-4" />
+            Source
+            <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
       </div>
     </motion.article>
   );
@@ -170,22 +200,33 @@ function StoryCard({ project, index }: { project: Project; index: number }) {
             </span>
           ))}
         </div>
-        <div className="flex items-center justify-between pt-3 rule-thin">
+        <div className="flex items-center gap-2 pt-3 rule-thin">
+          <motion.a
+            href={project.live}
+            target="_blank"
+            rel="noreferrer"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-1.5 bg-news-red text-news-paper px-3 py-2 font-condensed text-[0.7rem] tracking-[0.16em] uppercase hover:bg-news-ink transition-colors"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            Live
+            <ExternalLink className="w-3 h-3" />
+          </motion.a>
           <a
             href={project.repo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-condensed text-xs tracking-[0.16em] uppercase text-news-ink hover:text-news-red transition-colors"
+            className="inline-flex items-center gap-1.5 font-condensed text-xs tracking-[0.16em] uppercase text-news-ink hover:text-news-red transition-colors ml-auto"
           >
             <GitBranch className="w-3.5 h-3.5" />
-            View Source
+            Source
           </a>
           <motion.span
             whileHover={{ scale: 1.2 }}
             className="inline-flex items-center gap-1 font-condensed text-xs tracking-[0.14em] uppercase text-muted-foreground"
           >
             <Star className="w-3.5 h-3.5" />
-            Star
           </motion.span>
         </div>
       </div>

@@ -70,6 +70,7 @@ export type Project = {
   description: string;
   tags: string[];
   repo: string;
+  live: string;
   featured?: boolean;
   accent?: string;
 };
@@ -85,6 +86,7 @@ export const projects: Project[] = [
       "A multi-modal, multi-agent workflow that adjudicates insurance claims end-to-end. RAG over a policy corpus, vision-based damage assessment, fraud detection, cited adjudication and an auditor QA gate. Not just an API wrapper.",
     tags: ["LangGraph", "RAG", "Vision AI", "Python", "Flask", "Multi-Agent"],
     repo: "https://github.com/kashyap-p/claimsight",
+    live: "https://claimsight-steel.vercel.app/",
     featured: true,
     accent: "#a01c14",
   },
@@ -98,6 +100,7 @@ export const projects: Project[] = [
       "Full-stack photo-sharing and marketplace platform. Upload, discover and showcase photos with JWT auth, Cloudinary CDN image delivery, lazy-loading galleries, user profiles, likes and comments — fully responsive.",
     tags: ["Node.js", "Cloudinary", "JWT", "MongoDB", "Responsive"],
     repo: "https://github.com/kashyap-p/photowala-bayad",
+    live: "https://photowala-bayad.vercel.app",
     featured: true,
     accent: "#6b5b3e",
   },
@@ -111,6 +114,7 @@ export const projects: Project[] = [
       "Modern travel-listings platform rebuilt Airbnb-style. Live search, ten category filters, key-free maps, JWT auth, dark mode, favorites and a fully responsive interface.",
     tags: ["Node.js", "Maps", "JWT", "Dark Mode", "Filters"],
     repo: "https://github.com/kashyap-p/Wanderlust---Nodejs-Project",
+    live: "https://wanderlust-nodejs-project-rho.vercel.app/",
     featured: true,
     accent: "#2f4858",
   },
@@ -124,6 +128,7 @@ export const projects: Project[] = [
       "A live weather dashboard with glassmorphism UI, dynamic backgrounds, particle effects and animated weather icons. No API key needed — just open it and it works.",
     tags: ["Glassmorphism", "Particles", "Vanilla JS", "Animation"],
     repo: "https://github.com/kashyap-p/weather-tracker",
+    live: "https://kashyap-p.github.io/weather-tracker/",
     featured: false,
     accent: "#4a5d3a",
   },
@@ -137,6 +142,7 @@ export const projects: Project[] = [
       "An experimental publishing project exploring structured content, typography and the seam between print and screen.",
     tags: ["Experiment", "Typography"],
     repo: "https://github.com/kashyap-p/amberpress",
+    live: "https://amberpress.vercel.app",
     featured: false,
     accent: "#8a6d3b",
   },

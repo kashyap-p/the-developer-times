@@ -43,3 +43,30 @@ Work Log:
 Stage Summary:
 - Overlap/truncation bug fixed site-wide; masthead subtitle now fully readable at all viewport widths including the narrow preview panel.
 - No regressions; lint clean, dev log clean, no runtime errors.
+
+---
+Task ID: 3
+Agent: main (Z.ai Code)
+Task: Add live (deployed) links for each project, alongside the GitHub source links.
+
+Work Log:
+- Fetched all 5 GitHub repo pages via z-ai page_reader CLI (with delays to avoid 429 rate limits).
+- Extracted real deployment/homepage URLs from each repo:
+  - ClaimSight → https://claimsight-steel.vercel.app/
+  - Photowala → https://photowala-bayad.vercel.app
+  - Wanderlust → https://wanderlust-nodejs-project-rho.vercel.app/
+  - Weather Tracker → https://kashyap-p.github.io/weather-tracker/
+  - AmberPress → https://amberpress.vercel.app
+- Verified all 5 live links return HTTP 200 via curl.
+- Added `live` field to Project type and all 5 project entries in src/lib/portfolio-data.ts.
+- Updated FeaturedProjects.tsx:
+  - LeadStory: replaced single "Read the full story" link with a prominent red "Read it Live" button (Globe + ExternalLink icons, hover/tap motion) plus a "Source" link (GitBranch). Added a pulsing "● LIVE" badge with ping animation to the lead-story image (bottom-right), linking to the live URL.
+  - StoryCard: restructured bottom action row to a red "Live" button (Globe + ExternalLink) + "Source" link (GitBranch) + decorative Star.
+- Imported Globe + ExternalLink icons from lucide-react.
+- Ran ESLint: clean.
+- Verified with Agent Browser: all 5 LIVE links + 5 SOURCE links detected as interactive; VLM confirmed red LIVE buttons + pulsing badge on lead story; mobile (375px) layout clean with no overflow; dev log clean.
+
+Stage Summary:
+- Every project now has both a live deployment link and a GitHub source link.
+- Live links are real, verified reachable (HTTP 200), and styled prominently (red buttons + pulsing badge).
+- No regressions; lint clean, no runtime errors, responsive on mobile and desktop.
