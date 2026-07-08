@@ -4,29 +4,27 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 
 /**
- * A cinematic ~3 second newspaper-style logo intro that plays once
- * per session on first visit. Shows a full-screen overlay with the
- * masthead dropping in, an ink-stamp, and a curtain reveal.
- * Skippable via click / Esc / tap.
+ * A cinematic ~3 second newspaper-style logo intro that plays on
+ * every page load (every refresh / navigation back). Shows a full-
+ * screen overlay with the masthead dropping in, an ink-stamp, and a
+ * curtain reveal. Skippable via click / Esc / tap.
+ *
+ * Plays every load — no sessionStorage gate. (SSR-safe: starts
+ * hidden, then shows on mount to avoid hydration mismatch.)
  */
-const INTRO_KEY = "devtimes_intro_seen";
 const DURATION = 3200; // ms before auto-dismiss
 
 export function CinematicIntro() {
-  // Determine on mount (lazy init) whether the intro should play this session.
-  const [show, setShow] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return sessionStorage.getItem(INTRO_KEY) !== "1";
-    } catch {
-      return true;
-    }
-  });
+  // Start false on server + first client render (hydration-safe), then
+  // flip to true on mount so the intro plays every load.
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setShow(true);
+  }, []);
 
   const dismiss = useCallback(() => {
-    try {
-      sessionStorage.setItem(INTRO_KEY, "1");
-    } catch {}
     setShow(false);
   }, []);
 
