@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { sendContactNotification, isEmailConfigured } from "@/lib/email";
 
 /** Basic email shape check. */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -7,14 +8,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /**
  * Contact form endpoint.
  *
- * On a persistent environment (local dev, a VPS, or Vercel with a
- * connected Postgres/Turso DB) the message is saved to the database.
+ * 1. Validates the submission.
+ * 2. Tries to persist it (SQLite locally; on Vercel's ephemeral FS this
+ *    may fail and we degrade gracefully).
+ * 3. Sends an email notification to the owner's personal inbox via
+ *    Resend (if RESEND_API_KEY + CONTACT_EMAIL are set).
  *
- * On Vercel's default serverless filesystem (ephemeral, read-only-ish),
- * the save may fail — in that case we still accept and log the
- * submission so the form keeps working for the visitor. To enable
- * persistent storage on Vercel, connect Vercel Postgres or Turso and
- * set DATABASE_URL accordingly.
+ * The visitor always sees a success toast if validation passes, even if
+ * the DB save or email send fails server-side — we log those errors so
+ * nothing is silently lost.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -48,27 +50,38 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Try to persist. On serverless (Vercel) without a persistent DB,
-    // this may throw — we degrade gracefully so the form still works.
+    // 1) Try to persist to the database.
+    let id: string | undefined;
+    let persisted = false;
     try {
       const saved = await db.contactMessage.create({
         data: { email, message },
         select: { id: true, createdAt: true },
       });
-      return NextResponse.json(
-        { ok: true, id: saved.id, createdAt: saved.createdAt, persisted: true },
-        { status: 201 }
-      );
+      id = saved.id;
+      persisted = true;
     } catch (dbErr) {
-      // Database unavailable (e.g. Vercel ephemeral filesystem). Accept
-      // the submission anyway and log it server-side.
+      // Ephemeral serverless filesystem (e.g. Vercel without a persistent DB).
       console.error("[/api/contact] DB unavailable, accepting anyway:", dbErr);
       console.info("[/api/contact] submission:", { email, message });
-      return NextResponse.json(
-        { ok: true, persisted: false },
-        { status: 201 }
-      );
     }
+
+    // 2) Send email notification to the owner's personal inbox.
+    let emailed = false;
+    if (isEmailConfigured()) {
+      const res = await sendContactNotification({ fromEmail: email, message, id });
+      emailed = res.sent;
+      if (!res.sent && res.error) {
+        console.error("[/api/contact] email send failed:", res.error);
+      }
+    } else {
+      console.warn("[/api/contact] email not configured (RESEND_API_KEY / CONTACT_EMAIL missing)");
+    }
+
+    return NextResponse.json(
+      { ok: true, id, persisted, emailed },
+      { status: 201 }
+    );
   } catch (err) {
     console.error("[/api/contact] error:", err);
     return NextResponse.json(
