@@ -41,6 +41,24 @@ bun run dev
 
 The app runs on `http://localhost:3000`.
 
+## ☁️ Deploy to Vercel
+
+This project is Vercel-ready. Two ways to deploy:
+
+### Option A — Dashboard import (recommended, enables auto-deploy on every push)
+1. Go to **https://vercel.com/new**
+2. Import the GitHub repo **`kashyap-p/the-developer-times`**
+3. Vercel auto-detects Next.js — keep the defaults and click **Deploy**
+4. (Optional) For persistent contact-form storage, add a Vercel Postgres database and set `DATABASE_URL` in **Settings → Environment Variables**
+
+### Option B — Vercel CLI
+```bash
+bunx vercel        # link & deploy a preview
+bunx vercel --prod # promote to production
+```
+
+> **Note on the contact form:** On Vercel's default serverless filesystem, SQLite doesn't persist between requests. The contact form will still **accept submissions and show the success toast**, but messages won't be saved durably. To persist them, connect **Vercel Postgres** (or Turso) and set `DATABASE_URL`. See `.env.example` for details.
+
 ## 📰 Sections
 
 | # | Section | What's there |
