@@ -2,7 +2,9 @@
 
 > _A Newspaper of Code, Craft & Curiosity_ — a newspaper-style developer portfolio with cinematic Framer Motion animations, built from [kashyap-p](https://github.com/kashyap-p)'s real GitHub profile.
 
-![Built with Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-ff0080)
+🌐 **Live site: https://the-developer-times.vercel.app**
+
+![Deployed on Vercel](https://img.shields.io/badge/Live-Vercel-black?logo=vercel) ![Built with Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-ff0080)
 
 ## ✨ Features
 
